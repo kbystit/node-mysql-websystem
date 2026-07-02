@@ -1,9 +1,6 @@
-var express = require('express');
+const express = require('express');
 const router = express.Router();
 const knex = require('../db/knex');
-const mysql=requier('mysql');
-
-let todos = [];
 
 router.get('/', function (req, res, next) {
   knex("tasks")
@@ -25,8 +22,20 @@ router.get('/', function (req, res, next) {
 
 router.post('/', function (req, res, next) {
   const todo = req.body.add;
-  todos.push(todo);
-  res.redirect('/');
+  knex("tasks")
+    .insert({user_id: 1, content: todo})
+    .then(function () {
+      res.redirect('/')
+    })
+    .catch(function (err) {
+      console.error(err);
+      res.render('index', {
+        title: 'ToDo App',
+      });
+    });
 });
+
+router.use('/signup', require('./signup'));
+router.use('/signin', require('./signin'));
 
 module.exports = router;
