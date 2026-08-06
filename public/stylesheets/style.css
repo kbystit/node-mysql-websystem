@@ -6,3 +6,12 @@ body {
 a {
   color: #00B7FF;
 }
+
+.motivational-image {
+  position: fixed; /* 画面上の位置を固定 */
+  bottom: 0;       /* 画面の下端に配置 */
+  left: 50;         /* 画面の左端に配置 */
+  width: 10px !important;    /* 画像の幅（大きすぎたらここで数値を調整してください） */
+  z-index: 1000;   /* 他の要素より手前に表示させる */
+  pointer-events: none; /* 画像の下にあるテキストやボタンをクリックできるようにする */
+}

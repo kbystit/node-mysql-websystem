@@ -22,6 +22,20 @@
     <input type="submit" value="Sign up"/>
   </form>
 </div>
+
+<div class="user-list">
+  <h3>登録済みユーザー</h3>
+  <% if (typeof users !== 'undefined' && users.length > 0) { %>
+    <ul>
+      <% users.forEach(function(user) { %>
+        <li><%= user.name %></li>
+      <% }); %>
+    </ul>
+  <% } else { %>
+    <p>登録されているユーザーはいません。</p>
+  <% } %>
+</div>
+
 <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
         crossorigin="anonymous"></script>
