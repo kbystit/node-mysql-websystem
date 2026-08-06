@@ -7,6 +7,7 @@
 <body>
 <%- include('./header'); %>
 <%- include('./error_messages'); %>
+
 <% if(isAuth) { %>
   <div class="container">
     <div class="row">
@@ -26,10 +27,15 @@
       </div>
     </div>
   </div>
+
+  <!-- ★ 画像タグをここ（ else の直前）に移動しました！ ★ -->
+  <img src="/images/image.png" style="position: fixed; bottom: 0; left: 0; width: 650px; z-index: 1000; pointer-events: none;" alt="ちゃんとやれよ">
+
 <% } else { %>
   <h1>Welcome to the TodoApp</h1>
   <a class="btn btn-primary" href="/signup" role="button">Sign up now!</a>
 <% } %>
+
 <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
         crossorigin="anonymous"></script>
@@ -38,6 +44,8 @@
         crossorigin="anonymous"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"
         integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k"
-        crossorigin="anonymous"></script>
+        crossorigin="anonymous">
+</script>
+
 </body>
 </html>
